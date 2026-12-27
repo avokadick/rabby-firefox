@@ -35,7 +35,7 @@ import AuthenticationModal from '@/ui/component/AuthenticationModal';
 import { UI_TYPE } from '@/constant/ui';
 import { ReactComponent as RcIconArrowRight14 } from '@/ui/assets/address/arrow-right-14.svg';
 import { useMemoizedFn } from 'ahooks';
-import browser from 'webextension-polyfill';
+import { openActionPopup } from '@/utils/browserAction';
 
 function NoAddressUI() {
   const { t } = useTranslation();
@@ -212,7 +212,7 @@ const AddressManagement = () => {
         },
       });
       try {
-        await browser.action.openPopup();
+        await openActionPopup();
       } catch (e) {
         console.error('open popup failed', e);
       }

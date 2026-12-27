@@ -2257,6 +2257,7 @@
       "@rabby-wallet/eth-trezor-keyring > @ethereumjs/tx",
       "@rabby-wallet/eth-trezor-keyring > @ethereumjs/util",
       "@rabby-wallet/eth-trezor-keyring > @trezor/connect-plugin-ethereum",
+      "@trezor/connect-web",
       "buffer",
       "events",
       "hdkey"

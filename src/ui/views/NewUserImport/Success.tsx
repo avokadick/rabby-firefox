@@ -27,7 +27,7 @@ import {
 } from './AccountItem';
 import { findChain } from '@/utils/chain';
 import { Chain } from '@/types/chain';
-import browser from 'webextension-polyfill';
+import { openActionPopup } from '@/utils/browserAction';
 import { PinGuideTips } from './PinGuideTips';
 import styles from './Success.module.css';
 
@@ -158,7 +158,7 @@ export const ImportOrCreatedSuccess = () => {
   const getStarted = React.useCallback(async () => {
     // window.close();
     try {
-      await browser.action.openPopup();
+      await openActionPopup();
     } catch (e) {
       console.error('open popup failed', e);
     }

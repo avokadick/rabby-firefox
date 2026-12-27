@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Location, useNavigate, useLocation } from 'react-router';
 import { Button, message } from 'antd';
 import { useMemoizedFn } from 'ahooks';
-import browser from 'webextension-polyfill';
+import { canOpenActionPopup, openActionPopup } from '@/utils/browserAction';
 import {
   BACKUP_SEED_PHRASE_REDIRECT_PATH,
   CreateAddressSuccessState,
@@ -85,9 +85,9 @@ export const CreateAddressSuccess: React.FC<{
         states: {},
       });
 
-      if (browser.action.openPopup) {
+      if (canOpenActionPopup()) {
         try {
-          await browser.action.openPopup();
+          await openActionPopup();
           return;
         } catch (error) {
           console.error('[CreateAddressSuccess] openPopup failed', error);

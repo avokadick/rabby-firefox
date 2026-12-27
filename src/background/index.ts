@@ -563,11 +563,13 @@ function startEnableUser() {
   if (dayjs(time).utc().isSame(dayjs().utc(), 'day')) {
     return;
   }
-  browser.action.getUserSettings().then((res) => {
-    ga4.fireEvent(`User_Enable_${res.isOnToolbar ? 'Pin' : 'unPin'}`, {
-      event_category: 'User Enable',
+  if (typeof browser.action?.getUserSettings === 'function') {
+    browser.action.getUserSettings().then((res) => {
+      ga4.fireEvent(`User_Enable_${res.isOnToolbar ? 'Pin' : 'unPin'}`, {
+        event_category: 'User Enable',
+      });
     });
-  });
+  }
   preferenceService.updateSendEnableTime(Date.now());
 }
 

@@ -9,7 +9,7 @@ import {
   useLocation,
   useSearchParams,
 } from 'react-router';
-import browser from 'webextension-polyfill';
+import { canOpenActionPopup, openActionPopup } from '@/utils/browserAction';
 import { getUiType } from '@/ui/utils';
 import { ReactComponent as RcRabbyLogo } from '@/ui/assets/logo-rabby-large.svg';
 import { RcCreateAddressSuccessIcon } from '@/ui/assets/add-address';
@@ -74,12 +74,12 @@ export const ImportAddressSuccess: React.FC<{
       // });
       const uiType = getUiType();
 
-      if (browser.action.openPopup) {
+      if (canOpenActionPopup()) {
         try {
           if (onNavigate) {
             onNavigate('done');
           } else if (uiType.isTab) {
-            await browser.action.openPopup();
+            await openActionPopup();
           }
           return;
         } catch (error) {

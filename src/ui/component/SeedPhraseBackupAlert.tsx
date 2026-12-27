@@ -11,7 +11,7 @@ import { ReactComponent as RcIconInfoCC } from '@/ui/assets/dashboard/warning-cc
 import { ReactComponent as RcIconArrowRightCC } from '@/ui/assets/dashboard/arrow-right-1-cc.svg';
 import { cn } from '@/ui/utils/cn';
 import { UI_TYPE } from '@/constant/ui';
-import browser from 'webextension-polyfill';
+import { openActionPopup } from '@/utils/browserAction';
 
 export const SeedPhraseBackupAlert: React.FC<{
   style?: React.CSSProperties;
@@ -52,7 +52,7 @@ export const SeedPhraseBackupAlert: React.FC<{
         },
       });
       try {
-        await browser.action.openPopup();
+        await openActionPopup();
       } catch (e) {
         console.error('open popup failed', e);
       }
