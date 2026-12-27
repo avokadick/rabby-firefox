@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **Rabby Wallet — Fork for Firefox / Zen Browser (MV2)**
+>
+> This repository is an unofficial public fork of [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) maintained for building and running Rabby Wallet as a Manifest V2 extension in **Firefox** and **Zen Browser**.
+>
+> See **[FIREFOX_FORK.md](./FIREFOX_FORK.md)** for the full list of patches, build instructions (`.xpi`), Zen Browser installation guide, known limitations, and upstream update workflow.
+
 # Rabby Wallet
 
 Rabby Wallet is an open-source browser plugin for the DeFi ecosystem, providing users with a better-to-use and more secure multi-chain experience.
